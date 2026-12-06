@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Memuat E-Ujian...</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
+        
+        body {
+            background-color: #0b0c0f; /* Warna latar belakang gelap */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Segoe UI', sans-serif;
+            color: white;
+            overflow: hidden;
+        }
+
+        /* Animasi Logo (Denyut Halus) */
+        .logo-container {
+            width: 280px;
+            margin-bottom: 40px;
+            animation: pulse 2s infinite ease-in-out;
+        }
+        .logo-container img {
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 0 15px rgba(143, 174, 27, 0.3)); /* Efek cahaya hijau */
+        }
+
+        /* Loading Bar */
+        .loading-bar-container {
+            width: 300px;
+            height: 6px;
+            background-color: #1e293b;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        .loading-bar-fill {
+            position: absolute;
+            top: 0; left: 0; height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, #8fae1b, #b7df23);
+            animation: loading 3s ease-in-out forwards;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #b7df23;
+        }
+
+        /* Teks Loading */
+        .loading-text {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #94a3b8;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        /* Keyframes */
+        @keyframes loading {
+            0% { width: 0; }
+            30% { width: 40%; }
+            70% { width: 80%; }
+            100% { width: 100%; }
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Logo Sekolah -->
+    <div class="logo-container">
+        <img src="logo10zi.png" alt="Logo SMANDASA"> 
+    </div>
+    
+    <!-- Loading Bar -->
+    <div class="loading-bar-container">
+        <div class="loading-bar-fill"></div>
+    </div>
+    
+    <div class="loading-text">MEMUAT SISTEM UJIAN...</div>
+</body>
+</html>

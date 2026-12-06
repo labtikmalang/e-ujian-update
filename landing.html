@@ -1,0 +1,53 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>E-Ujian - Memuat...</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #0f172a; color: white; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .container { text-align: center; background: #1e293b; padding: 40px; border-radius: 15px; border: 1px solid #334155; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+        h1 { font-size: 50px; margin-bottom: 10px; color: #60a5fa; }
+        p { color: #94a3b8; margin-bottom: 30px; }
+        button { background: #10b981; color: white; padding: 15px 40px; font-size: 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        button:hover { background: #059669; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>E-UJIAN</h1>
+        <p>Silakan klik tombol di bawah untuk memulai ujian.</p>
+        <button id="btn-enter">MULAI UJIAN</button>
+    </div>
+
+    <script>
+        const btn = document.getElementById('btn-enter');
+        const urlMoodle = "http://192.168.101.253/moodle"; // Ganti dengan URL Moodle Anda
+
+        btn.addEventListener('click', async () => {
+            btn.innerText = "Menghubungkan...";
+            btn.disabled = true;
+
+            // Siapkan AbortController (batas waktu 3 detik)
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 3000);
+
+            try {
+                // Tembak Moodle dengan mode 'no-cors'
+                await fetch(urlMoodle, { 
+                    mode: 'no-cors',
+                    signal: controller.signal 
+                });
+                
+                // Jika berhasil, buka Moodle
+                clearTimeout(timeoutId);
+                window.location.href = urlMoodle;
+                
+            } catch (error) {
+                // Jika gagal atau timeout, arahkan ke Si Oyen
+                clearTimeout(timeoutId);
+                window.location.href = "error.html";
+            }
+        });
+    </script>
+</body>
+</html>
